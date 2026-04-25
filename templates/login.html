@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BioSecure - Secure Login</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon1.png') }}">
+    <style>
+        /* 1. The Vibrant Mesh Gradient Background */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fbcfe8; /* Base pinkish tone */
+            
+            /* Overlapping radial gradients */
+            background-image: 
+                radial-gradient(circle at 15% 50%, #fef08a, transparent 60%),
+                radial-gradient(circle at 85% 30%, #a855f7, transparent 60%),
+                radial-gradient(circle at 50% 80%, #fb923c, transparent 60%),
+                radial-gradient(circle at 50% 20%, #3b82f6, transparent 60%);
+        }
+
+        /* 2. The Glassmorphism Card */
+        .container { 
+            width: 380px; 
+            padding: 40px 30px; 
+            text-align: center;
+            
+            /* Lighter, frosted white background */
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            
+            /* Prominent white border and rounded corners */
+            border-radius: 30px;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Text styling matching the reference */
+        h2 {
+            margin-top: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+            color: #5D3A9B; /* Deep purple */
+        }
+
+        p {
+            font-size: 14px;
+            color: #8E75B7; /* Muted purple */
+            margin-bottom: 20px;
+        }
+
+        /* Flash Messages */
+        .flash-msg {
+            color: #d32f2f;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 10px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(211, 47, 47, 0.3);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Webcam Container */
+        .video-container {
+            margin: 20px auto; 
+            width: 320px; 
+            height: 240px;
+            border: 3px solid rgba(255, 255, 255, 0.8); 
+            border-radius: 20px; 
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.2); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        video {
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        /* 3. The Gradient Pill Button */
+        button { 
+            width: 100%;
+            padding: 15px; 
+            margin-top: 15px;
+            background: linear-gradient(90deg, #a684ff, #ff9a9e);
+            color: white; 
+            border: none; 
+            border-radius: 50px; /* Pill shape */
+            cursor: pointer; 
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 20px rgba(166, 132, 255, 0.4);
+        }
+        
+        button:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(166, 132, 255, 0.6);
+        }
+
+        /* Back Link Styling */
+        a {
+            color: #5D3A9B;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+        
+        a:hover {
+            color: #a855f7;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Secure Login</h2>
+        <p>Please look directly at the camera to authenticate.</p>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash-msg">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+
+        <form id="loginForm" action="/login" method="POST">
+            
+            <div class="video-container">
+                <video id="webcam" autoplay playsinline width="320" height="240"></video>
+            </div>
+            
+            <canvas id="canvas" style="display:none;"></canvas>
+            <input type="hidden" name="face_image_base64" id="face_image_base64">
+            
+            <button type="submit">Authenticate Me</button>
+        </form>
+        
+        <br>
+        <p><a href="/">← Back to Start</a></p>
+    </div>
+
+    <script>
+        const video = document.getElementById('webcam');
+        const canvas = document.getElementById('canvas');
+        const hiddenInput = document.getElementById('face_image_base64');
+        const form = document.getElementById('loginForm');
+
+        // Request camera access
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => { video.srcObject = stream; })
+            .catch(err => {
+                console.error("Webcam error:", err);
+                alert("Please allow camera access to log in.");
+            });
+
+        // Capture frame on submit
+        form.addEventListener('submit', function(event) {
+            const context = canvas.getContext('2d');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            hiddenInput.value = canvas.toDataURL('image/jpeg');
+        });
+    </script>
+    <!-- <img src="/static/icon1.png" alt="BioSecure Watermark" class="corner-icon"> -->
+</body>
+</html>

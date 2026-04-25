@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BioSecure - Start</title>
+    
+    <!-- <link rel="icon" type="image/png" href="/static/icon1.jpg"> -->
+     <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon1.png') }}">
+
+    <style>
+        /* The Soft Pastel Background */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FAEAE3; 
+            position: relative;
+            overflow: hidden; 
+        }
+
+        /* The Large Decorative Circle */
+        .bg-circle {
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            background-color: #F8BFA5; 
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* The Clean White Floating Card */
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 350px;
+            padding: 50px 30px;
+            text-align: center;
+            background-color: #FFFFFF; 
+            border-radius: 12px; 
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); 
+        }
+
+        /* Clean Typography & Title Icon Alignment */
+        h1 {
+            color: #111111;
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        p {
+            color: #555555;
+            font-size: 15px;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        /* 2. Styling for the icon next to the title */
+        .title-icon {
+            width: 32px;
+            height: 32px;
+            margin-right: 10px;
+        }
+
+        /* Soft UI Buttons */
+        .btn {
+            display: block;
+            width: 80%;
+            margin: 15px auto;
+            padding: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 6px; 
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #F6C1A4; 
+            color: #222222;
+            border: 1px solid #E6AA8B; 
+        }
+
+        .btn-primary:hover {
+            background-color: #EFA886;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #FFFFFF;
+            color: #222222;
+            border: 1px solid #CCCCCC;
+        }
+
+        .btn-secondary:hover {
+            background-color: #F5F5F5;
+            border-color: #AAAAAA;
+            transform: translateY(-2px);
+        }
+
+        /* 3. Styling for the floating Bottom Right Icon */
+        .corner-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .corner-icon:hover {
+            transform: scale(1.1); /* Slight zoom effect when you hover over it */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circle"></div>
+
+    <div class="card">
+        <h1><img src="/static/icon1.png" alt="BioSecure Logo" class="title-icon"> BioSecure</h1>
+        <p>Facial Authentication System</p>
+        
+        <a href="/login" class="btn btn-primary">Login (Face Auth)</a>
+        <a href="/register" class="btn btn-secondary">New User? Register</a>
+    </div>
+
+    <!-- <img src="/static/icon1.png" alt="BioSecure Watermark" class="corner-icon"> -->
+
+</body>
+</html>
